@@ -22,7 +22,7 @@ namespace Web.AcceptanceTests.Tests;
 public sealed partial class TenantCrudTests(WebAcceptanceFixture fixture)
 {
     [Fact]
-    public async Task PortalAdministratorCanManageTenantThroughCore()
+    public async Task SecurityAdministratorCanManageTenantThroughCore()
     {
         // Given
         using IServiceScope scope = fixture.Factory.Services.CreateScope();
@@ -37,8 +37,8 @@ public sealed partial class TenantCrudTests(WebAcceptanceFixture fixture)
 
         string privileges = role.Privs;
         bool portalAdmin = role.UsersArePortalAdmins;
-        role.Privs += ",tenant_create,tenant_update,tenant_delete";
-        role.UsersArePortalAdmins = true;
+        role.Privs += ",security_admin";
+        role.UsersArePortalAdmins = false;
         await database.SaveChangesAsync();
 
         using HttpClient client = fixture.CreateMetadataClient();
