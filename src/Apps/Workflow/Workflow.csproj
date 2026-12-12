@@ -8,7 +8,7 @@
     <LocalWorkflowEngineProject Condition="'$(LocalWorkflowEngineProject)' == ''">..\..\..\..\cCoder.Workflow\src\cCoder.Workflow.Engine\cCoder.Workflow.Engine.csproj</LocalWorkflowEngineProject>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="cCoder.Data" Version="2026.11.23.1635" />
+    <PackageReference Include="cCoder.Data" Version="2026.12.9.2012" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
     <PackageReference Include="cCoder.Workflow.Activities" Version="2026.11.26.1458" Condition="'$(UseLocalWorkflow)' != 'true'" />
     <PackageReference Include="cCoder.Workflow.Engine" Version="2026.11.26.1458" Condition="'$(UseLocalWorkflow)' != 'true'" />
