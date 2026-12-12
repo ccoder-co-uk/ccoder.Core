@@ -122,6 +122,7 @@ GET Api/DocumentManagement/$metadata
 GET Api/DocumentManagement/File
 GET Api/DocumentManagement/File({key})
 GET Api/DocumentManagement/File/$count
+GET Api/DocumentManagement/File/Physical(folderId={folderId},offset={offset})
 GET Api/DocumentManagement/FileContent
 GET Api/DocumentManagement/FileContent({key})
 GET Api/DocumentManagement/FileContent/$count
