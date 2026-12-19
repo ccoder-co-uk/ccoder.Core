@@ -13,6 +13,9 @@ const source = await readFile(
         projectDirectory,
         "assets/bootstrap/lib/workflow/workflowdesigner.js"),
     "utf8");
+const flowSource = await readFile(
+    path.join(projectDirectory, "assets/bootstrap/lib/workflow/flow.js"),
+    "utf8");
 const context = {};
 
 vm.runInNewContext(source, context);
@@ -74,4 +77,35 @@ test("uses a safe workflow palette when app theme configuration is missing", () 
 
     assert.equal(theme.colours.primary, "#142A48");
     assert.equal(theme.colours.secondary, "#52BCFF");
+});
+
+test("running a workflow from the list initializes the activity theme", () => {
+    const runtime = {
+        window: {
+            knownTypes: [{ Name: "Workflow", Types: [{ ServerType: "Test", DisplayName: "TestActivity" }] }]
+        },
+        session: {
+            app: { Config: { Themes: { Default: primaryTheme } } },
+            theme: "Default"
+        },
+        Activity: class {
+            constructor() {
+                if (!runtime.window.flowTheme?.colours?.primary) {
+                    throw new Error("Workflow theme is unavailable");
+                }
+            }
+        },
+        notification: { error() {} },
+        error() {}
+    };
+    vm.runInNewContext(source, runtime);
+    vm.runInNewContext(flowSource, runtime);
+
+    const flow = vm.runInNewContext(`new Flow({
+        Name: "Generate Offers",
+        DefinitionJson: JSON.stringify({ Activities: [{ $type: "Test" }], Links: [] })
+    })`, runtime);
+
+    assert.equal(flow.Activities.length, 1);
+    assert.equal(runtime.window.flowTheme.colours.primary, primaryTheme.colours.primary);
 });

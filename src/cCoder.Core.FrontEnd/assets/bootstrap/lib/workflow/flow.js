@@ -4,6 +4,7 @@ const nodeSize = 16;
 
 class Flow {
     constructor(flow) {
+        window.flowTheme = resolveWorkflowTheme(session.app, session.theme);
         if (!flow.DefinitionJson) {
             flow.DefinitionJson = JSON.stringify({
                 RequiredRoles: null,
