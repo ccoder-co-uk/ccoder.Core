@@ -3,6 +3,7 @@
 // ---------------------------------------------------------------
 
 using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using cCoder.AppSecurity;
 using cCoder.ContentManagement;
@@ -71,10 +72,18 @@ public static partial class WebApplicationExtensions
         eventHub.ListenToDocumentManagementEvents();
         eventHub.ListenToMailEvents();
         eventHub.ListenToSecurityEvents();
-        eventHub.ListenToWorkflowEvents();
+        eventHub.ListenToWorkflowEvents(
+            includeQueuedInstanceExecution:
+                ShouldClaimQueuedInstancesFromWeb(app.Configuration));
 
         return app;
     }
+
+    internal static bool ShouldClaimQueuedInstancesFromWeb(
+        IConfiguration configuration) =>
+        configuration.GetValue<bool?>(
+            key: "Workflow:QueueInstanceManagement:ClaimQueuedInstancesFromWeb")
+        ?? true;
 
     private static WebApplication UseFinalContentManagementEventHandlers(
         this WebApplication app)
