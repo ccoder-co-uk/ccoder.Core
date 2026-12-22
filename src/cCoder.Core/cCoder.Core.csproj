@@ -131,13 +131,13 @@
   <ItemGroup>
     <PackageReference Include="cCoder.AI" Version="2026.11.20.1724" Condition="'$(UseLocalAI)' != 'true'" />
     <PackageReference Include="cCoder.AppSecurity" Version="2026.11.20.1758" Condition="'$(UseLocalAppSecurity)' != 'true'" />
-    <PackageReference Include="cCoder.ContentManagement" Version="2026.11.25.2021" Condition="'$(UseLocalContentManagement)' != 'true'" />
+    <PackageReference Include="cCoder.ContentManagement" Version="2026.12.21.2252" Condition="'$(UseLocalContentManagement)' != 'true'" />
     <PackageReference Include="cCoder.Data" Version="2026.12.9.2012" Condition="'$(UseLocalData)' != 'true'" />
-    <PackageReference Include="cCoder.DocumentManagement" Version="2026.12.12.1708" Condition="'$(UseLocalDocumentManagement)' != 'true'" />
+    <PackageReference Include="cCoder.DocumentManagement" Version="2026.12.12.1834" Condition="'$(UseLocalDocumentManagement)' != 'true'" />
     <PackageReference Include="cCoder.Eventing" Version="2026.11.26.1322" Condition="'$(UseLocalEventing)' != 'true'" />
-    <PackageReference Include="cCoder.Eventing.AzureServiceBus" Version="2026.11.20.1711" Condition="'$(UseLocalEventing)' != 'true'" />
-    <PackageReference Include="cCoder.Eventing.Http" Version="2026.11.20.1711" Condition="'$(UseLocalEventing)' != 'true'" />
-    <PackageReference Include="cCoder.Eventing.Sql" Version="2026.11.20.1711" Condition="'$(UseLocalSqlEventing)' != 'true'" />
+    <PackageReference Include="cCoder.Eventing.AzureServiceBus" Version="2026.11.26.1322" Condition="'$(UseLocalEventing)' != 'true'" />
+    <PackageReference Include="cCoder.Eventing.Http" Version="2026.11.26.1322" Condition="'$(UseLocalEventing)' != 'true'" />
+    <PackageReference Include="cCoder.Eventing.Sql" Version="2026.11.26.1322" Condition="'$(UseLocalSqlEventing)' != 'true'" />
     <PackageReference Include="cCoder.Logging" Version="2026.11.23.1625" Condition="'$(UseLocalLogging)' != 'true'" />
     <PackageReference Include="cCoder.Mail" Version="2026.11.20.1752" Condition="'$(UseLocalMail)' != 'true'" />
     <PackageReference Include="cCoder.Packaging" Version="2026.11.20.1740" Condition="'$(UseLocalPackaging)' != 'true'" />
@@ -146,13 +146,13 @@
     <PackageReference Include="cCoder.Workflow" Version="2026.11.26.1458" Condition="'$(UseLocalWorkflow)' != 'true'" />
     <PackageReference Include="cCoder.Workflow.Activities" Version="2026.11.26.1458" Condition="'$(UseLocalWorkflow)' != 'true'" />
     <PackageReference Include="cCoder.Workflow.Engine" Version="2026.11.26.1458" Condition="'$(UseLocalWorkflow)' != 'true'" />
-    <PackageReference Include="Microsoft.AspNetCore.OData" Version="9.5.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.OData" Version="9.7.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.7.4" />
-    <PackageReference Include="itext" Version="9.8.1.1" />
+    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.8.1" />
+    <PackageReference Include="itext" Version="9.8.2" />
     <PackageReference Include="itext.pdfhtml" Version="6.3.4" />
-    <PackageReference Include="itext.bouncy-castle-adapter" Version="9.8.1.1" />
+    <PackageReference Include="itext.bouncy-castle-adapter" Version="9.8.2" />
     <!-- Keep the OpenAPI assembly aligned with Swashbuckle 11.0.1. -->
     <PackageReference Include="Microsoft.OpenApi" Version="3.11.1" />
     <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="11.0.1" />
