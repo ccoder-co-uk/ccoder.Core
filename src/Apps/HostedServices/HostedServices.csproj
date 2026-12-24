@@ -5,7 +5,7 @@
     <NoWarn>1591</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.13.2" />
     <!-- Keep the OpenAPI assembly aligned with Swashbuckle 11.0.1. -->
     <PackageReference Include="Microsoft.OpenApi" Version="3.11.1" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
