@@ -239,18 +239,18 @@ async function error(e) {
     log(e, "error");
     if (typeof e == 'string') {
         if (e.indexOf("Access Denied!") !== -1) {
-            notification.error(await api.getResource("Core", "AccessDenied", "").Description);
+            notification.error(await api.getResource("Core", "AccessDenied", session.culture).Description);
         }
         else {
-            notification.error(await api.getResource("Core", "ServerRejectedAttemptedAction", "").Description);
+            notification.error(await api.getResource("Core", "ServerRejectedAttemptedAction", session.culture).Description);
         }
     } else if (typeof e == 'object') {
         if (e.hasOwnProperty("message")) {
             if (e.message.indexOf("Access Denied!") !== -1) {
-                notification.error(await api.getResource("Core", "AccessDenied", "").Description);
+                notification.error(await api.getResource("Core", "AccessDenied", session.culture).Description);
             }
             else {
-                notification.error(await api.getResource("Core", "ServerRejectedAttemptedAction", "").Description);
+                notification.error(await api.getResource("Core", "ServerRejectedAttemptedAction", session.culture).Description);
             }
         }
     }
